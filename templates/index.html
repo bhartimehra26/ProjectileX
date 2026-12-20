@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProjectileX | Trajectory Simulator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>ProjectileX</h1>
+            <p>Physics-Based Projectile Trajectory Simulation and Prediction</p>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <h2>Projectile Simulation Dashboard</h2>
+            <p>
+                Configure your projectile parameters, simulate its trajectory,
+                and compare physics calculations with machine learning predictions.
+            </p>
+        </section>
+
+        <section class="dashboard">
+
+            <!-- Input Panel -->
+            <div class="panel input-panel">
+
+                <h3>Simulation Parameters</h3>
+
+                <form id="simulationForm">
+
+                    <div class="form-group">
+                        <label for="velocity">Initial Velocity (m/s)</label>
+                        <input type="number" id="velocity" value="30" min="0.01" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="angle">Launch Angle (degrees)</label>
+                        <input type="number" id="angle" value="45" min="0.01" max="89.99" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mass">Mass (kg)</label>
+                        <input type="number" id="mass" value="1" min="0.001" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="diameter">Diameter (m)</label>
+                        <input type="number" id="diameter" value="0.1" min="0.001" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cd">Drag Coefficient</label>
+                        <input type="number" id="cd" value="0.47" min="0" step="any" required>
+                    </div>
+
+                    <h4>Environmental Parameters</h4>
+
+                    <div class="form-group">
+                        <label for="airDensity">Air Density (kg/m³)</label>
+                        <input type="number" id="airDensity" value="1.225" min="0.001" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gravity">Gravity (m/s²)</label>
+                        <input type="number" id="gravity" value="9.81" min="0.001" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="launchHeight">Launch Height (m)</label>
+                        <input type="number" id="launchHeight" value="0" min="0" step="any" required>
+                    </div>
+
+                    <button type="submit" id="simulateButton">
+                        Run Simulation
+                    </button>
+
+                </form>
+
+                <p id="statusMessage"></p>
+
+            </div>
+
+            <!-- Results Panel -->
+
+            <!-- Results Panel -->
+            <div class="panel results-panel">
+
+                <h3>Simulation Results</h3>
+
+                <div id="resultsPlaceholder">
+                    <p>Enter your parameters and run a simulation to see results.</p>
+                </div>
+
+                <div id="resultsContainer" hidden>
+
+                    <h4>Physics Results</h4>
+                    <div id="physicsResults" class="results-grid"></div>
+
+                    <h4>Machine Learning Predictions</h4>
+                    <div id="mlResults" class="results-grid"></div>
+
+                    <h4>Physics vs ML Comparison</h4>
+
+                    <div class="table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Physics Value</th>
+                                    <th>ML Prediction</th>
+                                    <th>Absolute Difference</th>
+                                    <th>Percentage Error</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="accuracySummary" class="accuracy-summary"></div>
+
+                    <div class="explanation-panel">
+
+                        <h4>Understanding the Results</h4>
+
+                        <p>
+                            <strong>Physics Simulation:</strong>
+                            Uses numerical integration and projectile motion equations
+                            to calculate the trajectory and physical quantities.
+                        </p>
+
+                        <p>
+                            <strong>Machine Learning:</strong>
+                            Uses trained regression models to estimate simulation
+                            outputs based on the provided input parameters.
+                        </p>
+
+                        <p>
+                            <strong>Prediction Differences:</strong>
+                            Compare the ML estimates against the physics simulation.
+                            Smaller differences indicate closer agreement between
+                            the two approaches.
+                        </p>
+
+                        <p class="technical-note">
+                            Note: ML predictions are approximations learned from
+                            synthetic simulation data. The physics simulation is the
+                            primary source for trajectory calculations.
+                        </p>
+
+                    </div>
+
+                    <h4>Prediction Differences</h4>
+                    <div id="differenceResults" class="results-grid"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Trajectory Visualization -->
+        <section class="panel chart-panel">
+
+            <h3>Projectile Trajectory</h3>
+
+            <div class="animation-controls">
+
+                <button type="button" id="playButton">Play</button>
+
+                <button type="button" id="pauseButton">Pause</button>
+
+                <button type="button" id="resetButton">Reset</button>
+
+                <label for="animationSpeed">Animation Speed:</label>
+
+                <select id="animationSpeed">
+                    <option value="0.5">0.5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="2">2x</option>
+                    <option value="3">3x</option>
+                </select>
+
+            </div>
+
+            <div id="trajectoryChart"></div>
+            <p id="animationProgress" class="animation-progress">
+                Simulation time: 0.00 s
+            </p>
+        </section>
+
+
+        <!-- Velocity Analysis -->
+        <section class="panel chart-panel">
+
+            <h3>Velocity Analysis</h3>
+
+            <p class="chart-description">
+                Examine how horizontal velocity, vertical velocity
+                and resultant speed change throughout the flight.
+            </p>
+
+            <div id="velocityChart">
+            </div>
+
+        </section>
+
+
+        <!-- Acceleration Analysis -->
+        <section class="panel chart-panel">
+
+            <h3>Acceleration Analysis</h3>
+
+            <p class="chart-description">
+                Examine the horizontal and vertical acceleration
+                experienced during projectile motion.
+            </p>
+
+            <div id="accelerationChart">
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

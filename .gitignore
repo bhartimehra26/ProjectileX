@@ -1,0 +1,30 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Editor and environment files
+.vscode/
+.env
+
+# Logs and notebook cache
+*.log
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Exclude experimental ML models
+ml/models/*_gradient_boosting.pkl
+ml/models/*_linear.pkl
+ml/models/*_random_forest.pkl
+ml/models/*_xgboost.pkl
+
+# Retain the five models required by the application
+!ml/models/maximum_height_xgboost.pkl
+!ml/models/horizontal_range_xgboost.pkl
+!ml/models/flight_duration_xgboost.pkl
+!ml/models/final_velocity_xgboost.pkl
+!ml/models/maximum_drag_force_random_forest.pkl
