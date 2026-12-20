@@ -49,19 +49,23 @@ The horizontal and vertical positions are calculated using:
 
 **Horizontal position:**
 
-x(t) = v₀ cos(θ)t
+$$
+x(t) = v_0 \cos(\theta)t
+$$
 
 **Vertical position:**
 
-y(t) = h₀ + v₀ sin(θ)t - ½gt²
+$$
+y(t) = h_0 + v_0 \sin(\theta)t - \frac{1}{2}gt^2
+$$
 
 Where:
 
-- v₀ represents initial velocity.
-- θ represents launch angle.
-- h₀ represents initial launch height.
-- g represents gravitational acceleration.
-- t represents elapsed time.
+- \(v_0\) represents initial velocity.
+- \(\theta\) represents launch angle.
+- \(h_0\) represents initial launch height.
+- \(g\) represents gravitational acceleration.
+- \(t\) represents elapsed time.
 
 ### 4.2 Aerodynamic Drag Model
 
@@ -69,18 +73,22 @@ ProjectileX implements quadratic aerodynamic drag.
 
 The magnitude of drag force is:
 
-F_d = ½ρC_dAv²
+$$
+F_d = \frac{1}{2}\rho C_dAv^2
+$$
 
 Where:
 
-- ρ is air density.
-- C_d is the drag coefficient.
-- A is the projectile's cross-sectional area.
-- v is the resultant velocity.
+- \(\rho\) is air density.
+- \(C_d\) is the drag coefficient.
+- \(A\) is the projectile's cross-sectional area.
+- \(v\) is the resultant velocity.
 
 For a circular cross-section:
 
-A = πd²/4
+$$
+A = \frac{\pi d^2}{4}
+$$
 
 The drag force acts in the direction opposite to the projectile's velocity.
 
@@ -88,15 +96,19 @@ The drag force acts in the direction opposite to the projectile's velocity.
 
 The horizontal and vertical acceleration components are:
 
-a_x = -F_d(v_x/v)/m
+$$
+a_x = -\frac{F_d(v_x/v)}{m}
+$$
 
-a_y = -g - F_d(v_y/v)/m
+$$
+a_y = -g - \frac{F_d(v_y/v)}{m}
+$$
 
 Where:
 
-- v_x and v_y are horizontal and vertical velocity components.
-- v is the resultant speed.
-- m is projectile mass.
+- \(v_x\) and \(v_y\) are horizontal and vertical velocity components.
+- \(v\) is the resultant speed.
+- \(m\) is projectile mass.
 
 The equations are integrated numerically to obtain projectile position and velocity over time.
 
@@ -119,23 +131,33 @@ The application calculates:
 
 **Resultant velocity:**
 
-v = √(v_x² + v_y²)
+$$
+v = \sqrt{v_x^2 + v_y^2}
+$$
 
 **Kinetic energy:**
 
-KE = ½mv²
+$$
+KE = \frac{1}{2}mv^2
+$$
 
 **Potential energy:**
 
+$$
 PE = mgy
+$$
 
 **Total mechanical energy:**
 
+$$
 E = KE + PE
+$$
 
 **Acceleration magnitude:**
 
-a = √(a_x² + a_y²)
+$$
+a = \sqrt{a_x^2 + a_y^2}
+$$
 
 The application also determines maximum height, horizontal range, flight duration, and maximum drag force from the simulated trajectory.
 
