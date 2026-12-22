@@ -61,11 +61,11 @@ $$
 
 Where:
 
-- \(v_0\) represents initial velocity.
-- \(\theta\) represents launch angle.
-- \(h_0\) represents initial launch height.
-- \(g\) represents gravitational acceleration.
-- \(t\) represents elapsed time.
+- $v_0$ represents initial velocity.
+- $\theta$ represents launch angle.
+- $h_0$ represents initial launch height.
+- $g$ represents gravitational acceleration.
+- $t$ represents elapsed time.
 
 ### 4.2 Aerodynamic Drag Model
 
@@ -79,10 +79,10 @@ $$
 
 Where:
 
-- \(\rho\) is air density.
-- \(C_d\) is the drag coefficient.
-- \(A\) is the projectile's cross-sectional area.
-- \(v\) is the resultant velocity.
+- $\rho$ is air density.
+- $C_d$ is the drag coefficient.
+- $A$ is the projectile's cross-sectional area.
+- $v$ is the resultant velocity.
 
 For a circular cross-section:
 
@@ -106,9 +106,9 @@ $$
 
 Where:
 
-- \(v_x\) and \(v_y\) are horizontal and vertical velocity components.
-- \(v\) is the resultant speed.
-- \(m\) is projectile mass.
+- $v_x$ and $v_y$ are horizontal and vertical velocity components.
+- $v$ is the resultant speed.
+- $m$ is projectile mass.
 
 The equations are integrated numerically to obtain projectile position and velocity over time.
 
